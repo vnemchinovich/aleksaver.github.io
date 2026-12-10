@@ -9,8 +9,8 @@
 <meta property="og:title" content="Алекс (Саша) — SMM и блог о жизни в Армении">
 <meta property="og:description" content="Эмиграция, переезд и жизнь в Армении. Instagram, TikTok, YouTube.">
 <meta property="og:image" content="https://smmbureau.github.io/sasha.jpg">
-<meta name="theme-color" content="#F7F2EA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C13584'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' text-anchor='middle' fill='%23F7F2EA'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C13584'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' text-anchor='middle' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --cream:#FFFFFF; --cream-2:#F6F3EE; --ink:#17130F; --ink-soft:#4A423A;
@@ -22,8 +22,6 @@
     margin:0;background:var(--cream);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
     font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(circle at 15% -10%, rgba(193,53,132,.06), transparent 42%);
-    background-repeat:no-repeat;
   }
   .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
   a{color:inherit}
@@ -77,9 +75,10 @@
   .link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;
     border-bottom:1px solid rgba(193,53,132,.45);color:var(--terra);font-size:14px;padding-bottom:2px}
   .casemedia{position:relative;min-width:0}
-  .casemedia.ig .frame{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:16px;
+  .casemedia.ig .frame{position:relative;aspect-ratio:238/423;overflow:hidden;border-radius:16px;
     border:1px solid var(--line);background:#000}
-  .casemedia.ig iframe{position:absolute;border:0;display:block;background:#000}
+  .casemedia.ig iframe{position:absolute;left:0;top:0;width:338px;height:900px;border:0;display:block;
+    background:#000;transform-origin:0 0}
   html,body{overflow-x:clip}
   .casecard>*{min-width:0}
   .casemedia .frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;
@@ -328,20 +327,24 @@
 
 <script>
 (function(){
-  // Instagram embed: media box is 238x421 inside a 338-wide iframe (header 54px, bars 50px each side).
-  // Scale so the video fills the 9:16 frame exactly, crop header/actions/footer away.
-  var S = 338 / 238;
+  // Instagram embed is laid out at a fixed 338px width: media box 238x423 at (50,54),
+  // 50px black bars each side, 54px header above, actions/footer below.
+  // Keep that layout and scale the whole iframe, so the media box fills the frame exactly.
+  var MEDIA_W = 238, MEDIA_H = 423, MEDIA_X = 50, MEDIA_Y = 54, OVER = 0.75;
   function fit(){
     document.querySelectorAll('.casemedia.ig').forEach(function(box){
-      var f = box.querySelector('iframe'); if(!f) return;
-      var W = box.clientWidth; if(!W) return;
-      var iw = Math.round(W * S);
-      f.style.width = iw + 'px';
-      f.style.height = Math.round(iw * 2.35) + 'px';
-      f.style.left = Math.round(-iw * (50/338)) + 'px';
-      f.style.top  = Math.round(-iw * (54/338)) + 'px';
+      var fr = box.querySelector('.frame');
+      var f  = box.querySelector('iframe');
+      if(!fr || !f) return;
+      var W = fr.clientWidth;
+      if(!W) return;
+      var k = (W + OVER * 2) / MEDIA_W;
+      f.style.transform = 'scale(' + k.toFixed(5) + ')';
+      f.style.left = (-OVER - MEDIA_X * k).toFixed(2) + 'px';
+      f.style.top  = (-OVER - MEDIA_Y * k).toFixed(2) + 'px';
     });
   }
+  document.addEventListener('DOMContentLoaded', fit);
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
   fit();
