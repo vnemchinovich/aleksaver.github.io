@@ -77,8 +77,16 @@
   .link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;
     border-bottom:1px solid rgba(193,53,132,.45);color:var(--terra);font-size:14px;padding-bottom:2px}
   .casemedia{position:relative;min-width:0}
-  .casemedia.ig .frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:#0c0c0c}
-  .casemedia.ig iframe{position:absolute;left:-21.3%;top:-77px;width:142.6%;border:0;display:block}
+  .reel{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);background:#0c0c0c;text-decoration:none}
+  .reel img{width:100%;height:100%;object-fit:cover;display:block}
+  .reel-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .reel-play span{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(8px);color:#17130F;
+    box-shadow:0 10px 30px -12px rgba(0,0,0,.55);transition:transform .18s ease}
+  .reel:hover .reel-play span{transform:scale(1.06)}
+  .reel-src{position:absolute;left:12px;bottom:12px;background:rgba(23,19,15,.72);color:#fff;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
   html,body{overflow-x:clip}
   .casecard>*{min-width:0}
   .casemedia .frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;
@@ -176,9 +184,11 @@
         <p class="desc">Сняла нативную интеграцию по теме блога: высокий отклик аудитории и платящие клиенты. Ролик кросспостился в YouTube и TikTok.</p>
         <a class="link" href="https://www.instagram.com/reel/DWyLg1liE22/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
       </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DWyLg1liE22/embed/" title="Кейс 01" loading="lazy" scrolling="no"></iframe></div>
-      </div>
+      <a class="reel" href="https://www.instagram.com/reel/DWyLg1liE22/" target="_blank" rel="noopener" title="Смотреть кейс 01 в Instagram">
+        <img src="reel-1.jpg" alt="Кейс 01 — Reels" loading="lazy" width="540" height="960">
+        <span class="reel-play"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="reel-src">Reels · Instagram</span>
+      </a>
     </article>
 
     <article class="casecard flip">
@@ -195,9 +205,11 @@
         <p class="desc">Сняла нативную интеграцию по теме блога: высокий отклик и целевая аудитория. Ролик кросспостился в YouTube и TikTok.</p>
         <a class="link" href="https://www.instagram.com/reel/DWlYj9RDX0b/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
       </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DWlYj9RDX0b/embed/" title="Кейс 02" loading="lazy" scrolling="no"></iframe></div>
-      </div>
+      <a class="reel" href="https://www.instagram.com/reel/DWlYj9RDX0b/" target="_blank" rel="noopener" title="Смотреть кейс 02 в Instagram">
+        <img src="reel-2.jpg" alt="Кейс 02 — Reels" loading="lazy" width="540" height="960">
+        <span class="reel-play"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="reel-src">Reels · Instagram</span>
+      </a>
     </article>
 
     <article class="casecard">
@@ -213,9 +225,11 @@
         <p class="desc">Сняла нативную интеграцию по теме блога: высокий отклик и целевая аудитория. Ролик кросспостился в YouTube и TikTok.</p>
         <a class="link" href="https://www.instagram.com/reel/DYJsSrLNMT-/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
       </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DYJsSrLNMT-/embed/" title="Кейс 03" loading="lazy" scrolling="no"></iframe></div>
-      </div>
+      <a class="reel" href="https://www.instagram.com/reel/DYJsSrLNMT-/" target="_blank" rel="noopener" title="Смотреть кейс 03 в Instagram">
+        <img src="reel-3.jpg" alt="Кейс 03 — Reels" loading="lazy" width="540" height="960">
+        <span class="reel-play"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="reel-src">Reels · Instagram</span>
+      </a>
     </article>
 
     <article class="casecard flip">
@@ -231,9 +245,11 @@
         <p class="desc">Сняла нативную интеграцию по теме блога: высокий отклик и целевая аудитория. Ролик кросспостился в YouTube и TikTok.</p>
         <a class="link" href="https://www.instagram.com/reel/DZaEswltTLr/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
       </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DZaEswltTLr/embed/" title="Кейс 04" loading="lazy" scrolling="no"></iframe></div>
-      </div>
+      <a class="reel" href="https://www.instagram.com/reel/DZaEswltTLr/" target="_blank" rel="noopener" title="Смотреть кейс 04 в Instagram">
+        <img src="reel-4.jpg" alt="Кейс 04 — Reels" loading="lazy" width="540" height="960">
+        <span class="reel-play"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="reel-src">Reels · Instagram</span>
+      </a>
     </article>
 
     <article class="casecard">
@@ -250,9 +266,11 @@
         <p class="desc">Сняла нативную интеграцию по теме блога: высокий отклик и целевая аудитория. Ролик кросспостился в YouTube и TikTok.</p>
         <a class="link" href="https://www.instagram.com/reel/DYe2p-ENgTp/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
       </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DYe2p-ENgTp/embed/" title="Кейс 05" loading="lazy" scrolling="no"></iframe></div>
-      </div>
+      <a class="reel" href="https://www.instagram.com/reel/DYe2p-ENgTp/" target="_blank" rel="noopener" title="Смотреть кейс 05 в Instagram">
+        <img src="reel-5.jpg" alt="Кейс 05 — Reels" loading="lazy" width="540" height="960">
+        <span class="reel-play"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="reel-src">Reels · Instagram</span>
+      </a>
     </article>
 
     <article class="casecard flip">
@@ -324,24 +342,5 @@
     <span>Сделано в Ереване</span>
   </footer>
 </div>
-<script>
-(function(){
-  function fit(){
-    document.querySelectorAll('.casemedia.ig').forEach(function(box){
-      var f = box.querySelector('iframe');
-      if(!f) return;
-      var frameW = box.clientWidth;
-      var w = frameW * 1.426;
-      f.style.width = Math.round(w) + 'px';
-      f.style.left = Math.round(-frameW * 0.213) + 'px';
-      f.style.top = Math.round(-w * 0.1494) + 'px';
-      f.style.height = Math.round(w * 2.34) + 'px';
-    });
-  }
-  window.addEventListener('load', fit);
-  window.addEventListener('resize', fit);
-  fit();
-})();
-</script>
 </body>
 </html>
