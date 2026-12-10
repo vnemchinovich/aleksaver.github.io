@@ -10,11 +10,11 @@
 <meta property="og:description" content="Эмиграция, переезд и жизнь в Армении. Instagram, TikTok, YouTube.">
 <meta property="og:image" content="https://vnemchinovich.github.io/aleksaver.github.io/assets/sasha.jpg">
 <meta name="theme-color" content="#F7F2EA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C4633B'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' text-anchor='middle' fill='%23F7F2EA'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C13584'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' text-anchor='middle' fill='%23F7F2EA'%3EA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --cream:#F7F2EA; --cream-2:#EFE7DB; --ink:#17130F; --ink-soft:#4A423A;
-    --terra:#C4633B; --olive:#6B7355; --line:rgba(23,19,15,.14); --radius:22px;
+    --terra:#C13584; --olive:#6B7355; --line:rgba(23,19,15,.14); --radius:22px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -22,7 +22,7 @@
     margin:0;background:var(--cream);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
     font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(circle at 15% -10%, rgba(196,99,59,.10), transparent 45%),
+    background-image:radial-gradient(circle at 15% -10%, rgba(193,53,132,.10), transparent 45%),
                      radial-gradient(circle at 100% 0%, rgba(107,115,85,.10), transparent 40%);
     background-repeat:no-repeat;
   }
@@ -58,7 +58,7 @@
   .lead{margin-top:14px;font-size:18px;color:var(--ink-soft);max-width:62ch}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .chip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;background:rgba(255,255,255,.35)}
-  .chip.on{border-color:rgba(196,99,59,.45);color:var(--terra);background:rgba(196,99,59,.06)}
+  .chip.on{border-color:rgba(193,53,132,.45);color:var(--terra);background:rgba(193,53,132,.06)}
 
   /* cases */
   .casecard{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start;
@@ -76,18 +76,18 @@
   .kv span{font-size:12px;color:var(--ink-soft)}
   .desc{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:56ch}
   .link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;
-    border-bottom:1px solid rgba(196,99,59,.45);color:var(--terra);font-size:14px;padding-bottom:2px}
+    border-bottom:1px solid rgba(193,53,132,.45);color:var(--terra);font-size:14px;padding-bottom:2px}
   .casemedia{position:relative}
   .casemedia .frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;
     box-shadow:0 18px 44px -34px rgba(23,19,15,.6)}
   .casemedia iframe{display:block;width:100%;border:0}
-  .ig iframe{height:520px}
+  .ig iframe{height:640px}
   .yt iframe{aspect-ratio:16/9;height:auto}
 
   .platforms{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
   .pf{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;
     padding:11px 16px;text-decoration:none;background:rgba(255,255,255,.45);font-size:15px}
-  .pf:hover{border-color:rgba(196,99,59,.5)}
+  .pf:hover{border-color:rgba(193,53,132,.5)}
   .pf svg{width:17px;height:17px;fill:currentColor}
 
   .cta{margin:44px 0 0;padding:34px;border-radius:var(--radius);background:var(--ink);color:var(--cream);
@@ -322,5 +322,20 @@
     <span>Сделано в Ереване</span>
   </footer>
 </div>
+<script>
+(function(){
+  function fit(){
+    document.querySelectorAll('.casemedia.ig').forEach(function(box){
+      var f = box.querySelector('iframe');
+      if(!f) return;
+      var w = box.clientWidth;
+      f.style.height = Math.round(w * 2.34) + 'px';
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
 </body>
 </html>
