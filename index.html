@@ -79,6 +79,18 @@
   .kv b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1.1}
   .kv span{font-size:12px;color:var(--ink-soft)}
   .desc{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:56ch}
+  .ctabs{margin-top:22px}
+  .ctab{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--line);
+    padding:15px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+  .ctab:last-child{border-bottom:1px solid var(--line)}
+  .ctab .n{font-family:Georgia,serif;font-size:14px;color:var(--terra);min-width:22px}
+  .ctab .t{flex:1;font-weight:600;font-size:16px;line-height:1.35}
+  .ctab .f{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .ctab .ar{color:var(--ink-soft);font-size:15px;transition:transform .15s ease}
+  .ctab:hover .t,.ctab.is-on .t{color:var(--terra)}
+  .ctab.is-on .ar{transform:translateX(3px);color:var(--terra)}
+  .cpanel{margin-top:30px;border-top:0;padding-top:0}
+  .cpanel[hidden]{display:none}
   .reslabel{margin-top:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
   .link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;
     color:var(--terra);font-size:14px;font-weight:600}
@@ -226,9 +238,33 @@
 
   <section class="blk" id="cases">
     <h2>Кейсы</h2>
-    <p class="lead">Реклама, которую я уже делала для брендов.</p>
+    <p class="lead">Ниже — описание удачных коллабораций с моими аккаунтами.</p>
 
-    <article class="casecard">
+    <div class="ctabs" role="tablist" aria-label="Кейсы">
+      <button type="button" class="ctab is-on" role="tab" data-tab="0" aria-selected="true">
+        <span class="n">01</span><span class="t">Оформление зарубежной карты для граждан РФ</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="1" aria-selected="false">
+        <span class="n">02</span><span class="t">Доставка узбекской еды в Ереване</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="2" aria-selected="false">
+        <span class="n">03</span><span class="t">VPN с РФ-серверами</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="3" aria-selected="false">
+        <span class="n">04</span><span class="t">Бассейн в Ереване</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="4" aria-selected="false">
+        <span class="n">05</span><span class="t">Платёжная система в Армении</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="5" aria-selected="false">
+        <span class="n">06</span><span class="t">Relocation2Armenia</span><span class="f">YouTube</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="6" aria-selected="false">
+        <span class="n">07</span><span class="t">Риелтор в Албании</span><span class="f">YouTube</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+<article class="casecard cpanel" data-panel="0" role="tabpanel">
       <div class="casebody">
         <div class="casemeta"><span class="n">01</span> · Reels</div>
         <h3>Оформление зарубежной карты для граждан РФ</h3>
@@ -248,7 +284,7 @@
       </div>
     </article>
 
-    <article class="casecard flip">
+<article class="casecard flip cpanel" data-panel="1" role="tabpanel" hidden>
       <div class="casebody">
         <div class="casemeta"><span class="n">02</span> · Reels</div>
         <h3>Доставка узбекской еды в Ереване</h3>
@@ -268,7 +304,7 @@
       </div>
     </article>
 
-    <article class="casecard">
+<article class="casecard cpanel" data-panel="2" role="tabpanel" hidden>
       <div class="casebody">
         <div class="casemeta"><span class="n">03</span> · Reels</div>
         <h3>VPN с РФ-серверами</h3>
@@ -287,7 +323,7 @@
       </div>
     </article>
 
-    <article class="casecard flip">
+<article class="casecard flip cpanel" data-panel="3" role="tabpanel" hidden>
       <div class="casebody">
         <div class="casemeta"><span class="n">04</span> · Reels</div>
         <h3>Бассейн в Ереване</h3>
@@ -306,7 +342,7 @@
       </div>
     </article>
 
-    <article class="casecard">
+<article class="casecard cpanel" data-panel="4" role="tabpanel" hidden>
       <div class="casebody">
         <div class="casemeta"><span class="n">05</span> · Reels</div>
         <h3>Платёжная система в Армении</h3>
@@ -326,7 +362,7 @@
       </div>
     </article>
 
-    <article class="casecard flip">
+<article class="casecard flip cpanel" data-panel="5" role="tabpanel" hidden>
       <div class="casebody">
         <div class="casemeta"><span class="n">06</span> · YouTube</div>
         <h3>Relocation2Armenia</h3>
@@ -341,7 +377,7 @@
       </div>
     </article>
 
-    <article class="casecard">
+<article class="casecard cpanel" data-panel="6" role="tabpanel" hidden>
       <div class="casebody">
         <div class="casemeta"><span class="n">07</span> · YouTube</div>
         <h3>Риелтор в Албании</h3>
@@ -434,6 +470,21 @@
   document.addEventListener('DOMContentLoaded', fit);
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ctab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.cpanel'));
+  function showCase(i){
+    tabs.forEach(function(t,j){
+      t.classList.toggle('is-on', j===i);
+      t.setAttribute('aria-selected', j===i ? 'true' : 'false');
+    });
+    panels.forEach(function(p,j){
+      var hide = j!==i;
+      if(hide && !p.hidden){ p.querySelectorAll('iframe').forEach(function(f){ f.src = f.src; }); }
+      p.hidden = hide;
+    });
+    fit();
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showCase(Number(t.dataset.tab)); }); });
   fit();
 })();
 </script>

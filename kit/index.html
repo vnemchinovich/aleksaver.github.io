@@ -61,6 +61,18 @@
   .metrics span{font-size:12.5px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
 
   /* cases */
+  .ctabs{margin-top:30px}
+  .ctab{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--line);
+    padding:15px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+  .ctab:last-child{border-bottom:1px solid var(--line)}
+  .ctab .n{font-size:13px;color:var(--pink);font-weight:700;min-width:22px}
+  .ctab .t{flex:1;font-weight:600;font-size:17px;line-height:1.35}
+  .ctab .f{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .ctab .ar{color:var(--soft);font-size:15px;transition:transform .15s ease}
+  .ctab:hover .t,.ctab.is-on .t{color:var(--pink)}
+  .ctab.is-on .ar{transform:translateX(3px);color:var(--pink)}
+  .cpanel{margin-top:32px}
+  .cpanel[hidden]{display:none}
   .cases{margin-top:10px}
   .case{border-top:1px solid var(--line);padding:19px 0}
   .case:first-child{border-top:0;padding-top:4px}
@@ -73,7 +85,7 @@
   .ctitle em{font-style:normal;color:var(--pink);font-weight:700;margin-right:.3em}
   .ctitle .arr{color:var(--soft);font-weight:400}
   .case-inner{display:grid;grid-template-columns:minmax(0,338px) minmax(0,1fr);gap:34px;
-    padding:24px 0 4px 26px;align-items:center}
+    padding:24px 0 4px 0;align-items:center}
   .casebody{min-width:0}
   .src{margin-bottom:18px;font-size:15px;color:var(--soft);overflow-wrap:anywhere}
   .src a{color:var(--ink);text-decoration:none;font-weight:600}
@@ -163,10 +175,10 @@
       <div class="net">
         <div class="net-label">Instagram</div>
         <div class="metrics">
-          <div><b>2 462 410</b><span>просмотров</span></div>
-          <div><b>1 159 691</b><span>охват аккаунтов</span></div>
-          <div><b>182 373</b><span>взаимодействий</span></div>
-          <div><b>30 734</b><span>сохранений</span></div>
+          <div><b>2,5 млн</b><span>просмотров</span></div>
+          <div><b>1,2 млн</b><span>охват аккаунтов</span></div>
+          <div><b>182 тыс.</b><span>взаимодействий</span></div>
+          <div><b>30,7 тыс.</b><span>сохранений</span></div>
         </div>
       </div>
       <div class="net">
@@ -193,15 +205,33 @@
 
   <section class="blk" id="cases">
     <h2 class="sec">Кейсы</h2>
-    <p class="lead">Ниже — описание удачных коллабораций с моими аккаунтами. Нажмите на треугольничек — развернётся подробный кейс.</p>
+    <p class="lead">Ниже — описание удачных коллабораций с моими аккаунтами.</p>
 
-    <div class="cases">
+    <div class="ctabs" role="tablist" aria-label="Кейсы">
+      <button type="button" class="ctab is-on" role="tab" data-tab="0" aria-selected="true">
+        <span class="n">01</span><span class="t">Оформление зарубежной карты для граждан РФ</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="1" aria-selected="false">
+        <span class="n">02</span><span class="t">Доставка узбекской еды в Ереване</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="2" aria-selected="false">
+        <span class="n">03</span><span class="t">VPN с РФ серверами</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="3" aria-selected="false">
+        <span class="n">04</span><span class="t">Бассейн в Ереване</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="4" aria-selected="false">
+        <span class="n">05</span><span class="t">Платёжная система в Армении</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="5" aria-selected="false">
+        <span class="n">06</span><span class="t">Relocation2Armenia</span><span class="f">YouTube</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="ctab" role="tab" data-tab="6" aria-selected="false">
+        <span class="n">07</span><span class="t">Риелтор в Албании</span><span class="f">YouTube</span><span class="ar" aria-hidden="true">→</span>
+      </button>
+    </div>
 
-      <details class="case" open>
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>INST:</em> Оформление зарубежной карты для граждан РФ <span class="arr">→</span> 83&nbsp;карты&nbsp;оформлено</span>
-        </summary>
+      <div class="cpanel" data-panel="0" role="tabpanel">
         <div class="case-inner">
           <div class="casemedia ig"><div class="frame"><iframe src="https://www.instagram.com/reel/DWyLg1liE22/embed/" title="Кейс 01" loading="lazy" scrolling="no"></iframe></div></div>
           <div class="casebody">
@@ -218,13 +248,9 @@
             <p class="cross">Ролик также кросспостился в YouTube и TikTok.</p>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="case">
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>INST:</em> Доставка узбекской еды в Ереване <span class="arr">→</span> 50 новых подписчиков</span>
-        </summary>
+      <div class="cpanel" data-panel="1" role="tabpanel" hidden>
         <div class="case-inner">
           <div class="casemedia ig"><div class="frame"><iframe src="https://www.instagram.com/reel/DWlYj9RDX0b/embed/" title="Кейс 02" loading="lazy" scrolling="no"></iframe></div></div>
           <div class="casebody">
@@ -241,13 +267,9 @@
             <p class="cross">Ролик также кросспостился в YouTube и TikTok.</p>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="case">
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>INST:</em> VPN с РФ серверами <span class="arr">→</span> 17к просмотров</span>
-        </summary>
+      <div class="cpanel" data-panel="2" role="tabpanel" hidden>
         <div class="case-inner">
           <div class="casemedia ig"><div class="frame"><iframe src="https://www.instagram.com/reel/DYJsSrLNMT-/embed/" title="Кейс 03" loading="lazy" scrolling="no"></iframe></div></div>
           <div class="casebody">
@@ -263,13 +285,9 @@
             <p class="cross">Ролик также кросспостился в YouTube и TikTok.</p>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="case">
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>INST:</em> Бассейн в Ереване <span class="arr">→</span> 45к охват по городу</span>
-        </summary>
+      <div class="cpanel" data-panel="3" role="tabpanel" hidden>
         <div class="case-inner">
           <div class="casemedia ig"><div class="frame"><iframe src="https://www.instagram.com/reel/DZaEswltTLr/embed/" title="Кейс 04" loading="lazy" scrolling="no"></iframe></div></div>
           <div class="casebody">
@@ -285,13 +303,9 @@
             <p class="cross">Ролик также кросспостился в YouTube и TikTok.</p>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="case">
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>INST:</em> Платёжная система в Армении <span class="arr">→</span> 109 новых подписчиков</span>
-        </summary>
+      <div class="cpanel" data-panel="4" role="tabpanel" hidden>
         <div class="case-inner">
           <div class="casemedia ig"><div class="frame"><iframe src="https://www.instagram.com/reel/DYe2p-ENgTp/embed/" title="Кейс 05" loading="lazy" scrolling="no"></iframe></div></div>
           <div class="casebody">
@@ -308,15 +322,25 @@
             <p class="cross">Ролик также кросспостился в YouTube и TikTok.</p>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="case">
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>YOUTUBE:</em> Риелтор в Албании <span class="arr">→</span> 5 платящих клиентов</span>
-        </summary>
+      <div class="cpanel" data-panel="5" role="tabpanel" hidden>
         <div class="case-inner">
-          <div class="casemedia yt"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/MmMcCUF3qNI" title="Кейс 06" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+          <div class="casemedia yt"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/ALAJuLvS2TM" title="Кейс 06" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+          <div class="casebody">
+            <p class="src">Ссылка на видео: <a href="https://youtu.be/ALAJuLvS2TM" target="_blank" rel="noopener">youtu.be/ALAJuLvS2TM</a></p>
+            <div class="label">Результаты кампании:</div>
+            <ul class="res">
+              <li>69 кликов по ссылке</li>
+            </ul>
+            <p class="sum">Нативная интеграция по теме блога: переходы на сайт клиента от аудитории, которой тема переезда действительно близка.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cpanel" data-panel="6" role="tabpanel" hidden>
+        <div class="case-inner">
+          <div class="casemedia yt"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/MmMcCUF3qNI" title="Кейс 07" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
           <div class="casebody">
             <p class="src">Ссылка на видео: <a href="https://youtu.be/MmMcCUF3qNI" target="_blank" rel="noopener">youtu.be/MmMcCUF3qNI</a></p>
             <div class="label">Результаты кампании на 30.04.2026:</div>
@@ -329,27 +353,8 @@
             <p class="sum">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂</p>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="case">
-        <summary>
-          <span class="tri" aria-hidden="true"></span>
-          <span class="ctitle"><em>YOUTUBE:</em> Relocation2Armenia <span class="arr">→</span> 69 кликов</span>
-        </summary>
-        <div class="case-inner">
-          <div class="casemedia yt"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/ALAJuLvS2TM" title="Кейс 07" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
-          <div class="casebody">
-            <p class="src">Ссылка на видео: <a href="https://youtu.be/ALAJuLvS2TM" target="_blank" rel="noopener">youtu.be/ALAJuLvS2TM</a></p>
-            <div class="label">Результаты кампании:</div>
-            <ul class="res">
-              <li>69 кликов по ссылке</li>
-            </ul>
-            <p class="sum">Нативная интеграция по теме блога: переходы на сайт клиента от аудитории, которой тема переезда действительно близка.</p>
-          </div>
-        </div>
-      </details>
-
-    </div>
   </section>
 
   <section class="blk" id="prices">
@@ -408,9 +413,21 @@
   document.addEventListener('DOMContentLoaded', fit);
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
-  document.querySelectorAll('details.case').forEach(function(d){
-    d.addEventListener('toggle', function(){ if(d.open) setTimeout(fit, 0); });
-  });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ctab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.cpanel'));
+  function showCase(i){
+    tabs.forEach(function(t,j){
+      t.classList.toggle('is-on', j===i);
+      t.setAttribute('aria-selected', j===i ? 'true' : 'false');
+    });
+    panels.forEach(function(p,j){
+      var hide = j!==i;
+      if(hide && !p.hidden){ p.querySelectorAll('iframe').forEach(function(f){ f.src = f.src; }); }
+      p.hidden = hide;
+    });
+    fit();
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showCase(Number(t.dataset.tab)); }); });
   fit();
 })();
 </script>
