@@ -10,7 +10,7 @@
 <meta property="og:description" content="Эмиграция, переезд и жизнь в Армении. Instagram, TikTok, YouTube.">
 <meta property="og:image" content="https://smmbureau.github.io/portrait.jpg">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C13584'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Georgia,serif' text-anchor='middle' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUBAAHl4u3VWOmuUtKzLMzSqd2uotCZKauWYKnGNd5TT1dyVpyjj7DYWJ1qKZKkMmpqaG+Pb5Skdqqt1ORgVmghICRVInTWl66Uk5ahprJIPUp5aIdybY6nQnXROoIYltjNzs+6vMHGOHlhWW8W4piQb2kmY9LhlmZ5iYtRkJtskWNSST/J3FTVWXSQ1do8QURKLeLlAAAAMHRSTlMA/P37/fv7/vv9Jfb3/f38UGWY9fb6/vVckhhemfn/+qqe/5r/av30VeBnJfT4uhQS2uElAAADQ0lEQVR42u2W53KjShCFJ0eSSJIlOa3j5vd/u+1uwEYGCcr353VXqSgB55vTYUZi7Cv+F7EPK18sPt4or7qLW0nYbp9Ob6QpMV2erLTwe/vy8wSQc1h7n+Zutw4QXtgLG9lNreN4uc51WF2FX79+vPFSd81f4XKdJ/chrGI8jav5lKa51psSANdcCyFluQpSMfadXtykqcBIf+d5opWiL2sQ4Qe7ZVDNDSmsTb8BgDtJX8VmUf/IDn/Y7feClaTPbHqT544LtZIQHh+rwP4wFlGQtUqkN98Q4CWZ8OKw2IrbKuy1wKRta6EGKQI0ZoMILxab+XxbmX3Q3osssx4INx0ACFYJ7xercHx+lpApvGocKPT2BoqYCPJgpVDLrYiZErsNmDWVk8pr7Tg3VvTh1WISzEEBtPGCQxhp+A4uyipSK0htkRCsApn2fBTS27bNoAoeCHoB8GoMarS+u3sHCGWhqEAAEwsWQtWL7nhSDwDISFkK8nBxnqoBwOs6aZI3C1QCXB8/F1rx2uvZLmnquml6QCWHPhDkQhk6PZxCu4cGY7BTGUJAO/xFC1f0Nh6oO940dVO/d6Jy1qIBD4SzVfhLBjo8FWHcS4PDoCwMKTT6koH+FA38QxCAdoSyZwB/u/qdpDMGoAFYHQhuHmBGBqYWJCUAq0MV5h0UZqgg66swDi20pCrAFjuzKY3EF+/xGRzkxQcDGhrRA6ANc0fTlZSaXr3nM0GPJPUBZ6mcS0BKwc9Ft8MMzBA2Yg4QQD9YmC5vOgBZOAMwDgHynD7p0b2FKeDISD+bBOqHmcQk1BwgiSCeTUKT3ozncWYzBOnaTHwkaAxI30Uzmkc4radzEKJsm84CIfSgJXlM3qm4rWeOtSBj2w4AaQatSUDdRqdPBhr24/RcdNH1aumcG7QxOtSbd4CW+CPjp3uhiPFNj7rj8K8EHiQjgISfGqzVdBCT6MgDyLN4DKPqoAM9bCg62OTcbgygBPMuZlk8KXGsXaKJgGtDlCwIuZ8SDiDFiMfT+w9QhET3UW5IeZjdzgcsWnyYdLgGC9tO/zY+m/lTNRRz4Ni6nlB87g93ARaQsA3sk1FCbbd6wz4fRVn+F/lXfMVC/ANfWymdgGy0uwAAAABJRU5ErkJggg==">
 <style>
   :root{
     --cream:#FFFFFF; --cream-2:#F6F3EE; --ink:#17130F; --ink-soft:#4A423A;
@@ -64,12 +64,13 @@
   .chip.on{border-color:rgba(193,53,132,.45);color:var(--terra);background:rgba(193,53,132,.06)}
 
   /* cases */
-  .casecard{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start;
-    padding:34px 0;border-top:1px solid var(--line)}
-  .casecard:first-of-type{border-top:0;padding-top:10px}
-  .casecard.flip{grid-template-columns:340px 1fr}
-  .casecard.flip .casebody{order:2}
-  .casecard.flip .casemedia{order:1}
+  .clayout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;
+    align-items:start;margin-top:26px}
+  .casecard{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start}
+  .casecard .casebody{order:2}
+  .casecard .casemedia{order:1}
+  .casecard.ytcase{grid-template-columns:minmax(0,1fr);gap:20px}
+  .casecard.ytcase .casemedia{max-width:none}
   .casemeta{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
   .casemeta .n{font-family:Georgia,serif;font-size:14px;color:var(--terra);letter-spacing:0}
   .casebody h3{font-size:clamp(22px,3vw,30px);margin-top:10px;line-height:1.15}
@@ -79,17 +80,15 @@
   .kv b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1.1}
   .kv span{font-size:12px;color:var(--ink-soft)}
   .desc{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:56ch}
-  .ctabs{margin-top:22px}
-  .ctab{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--line);
-    padding:15px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+  .ctabs{margin-top:0}
+  .ctab{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;row-gap:3px;width:100%;background:none;
+    border:0;border-top:1px solid var(--line);padding:14px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
   .ctab:last-child{border-bottom:1px solid var(--line)}
-  .ctab .n{font-family:Georgia,serif;font-size:14px;color:var(--terra);min-width:22px}
-  .ctab .t{flex:1;font-weight:600;font-size:16px;line-height:1.35}
-  .ctab .f{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-  .ctab .ar{color:var(--ink-soft);font-size:15px;transition:transform .15s ease}
+  .ctab .n{font-family:Georgia,serif;font-size:14px;color:var(--terra);grid-area:1/1}
+  .ctab .t{flex:1;font-weight:600;font-size:16px;line-height:1.35;grid-area:1/2}
+  .ctab .f{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);grid-area:2/2}
   .ctab:hover .t,.ctab.is-on .t{color:var(--terra)}
-  .ctab.is-on .ar{transform:translateX(3px);color:var(--terra)}
-  .cpanel{margin-top:30px;border-top:0;padding-top:0}
+  .cpanel{margin-top:0}
   .cpanel[hidden]{display:none}
   .reslabel{margin-top:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
   .link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;
@@ -147,9 +146,8 @@
     header.top{flex-wrap:wrap;gap:8px 18px;padding:18px 0}
     .top nav{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}
     .cta{padding:26px}
-    .casecard,.casecard.flip{grid-template-columns:1fr;gap:18px}
-    .casecard.flip .casebody{order:1}
-    .casecard.flip .casemedia{order:2}
+    .clayout{grid-template-columns:1fr;gap:0;margin-top:20px}
+    .casecard{grid-template-columns:1fr;gap:18px}
     .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   }
 </style>
@@ -237,164 +235,167 @@
   </section>
 
   <section class="blk" id="cases">
-    <h2>Кейсы</h2>
-    <p class="lead">Ниже — описание удачных коллабораций с моими аккаунтами.</p>
+      <h2>Кейсы</h2>
+      <p class="lead">Ниже — описание удачных коллабораций с моими аккаунтами.</p>
+      <div class="clayout">
+      <div class="ctabs" role="tablist" aria-label="Кейсы">
+        <button type="button" class="ctab is-on" role="tab" data-tab="0" aria-selected="true">
+          <span class="n">01</span><span class="t">Оформление зарубежной карты для граждан РФ</span><span class="f">Reels</span>
+        </button>
+        <button type="button" class="ctab" role="tab" data-tab="1" aria-selected="false">
+          <span class="n">02</span><span class="t">Доставка узбекской еды в Ереване</span><span class="f">Reels</span>
+        </button>
+        <button type="button" class="ctab" role="tab" data-tab="2" aria-selected="false">
+          <span class="n">03</span><span class="t">VPN с РФ-серверами</span><span class="f">Reels</span>
+        </button>
+        <button type="button" class="ctab" role="tab" data-tab="3" aria-selected="false">
+          <span class="n">04</span><span class="t">Бассейн в Ереване</span><span class="f">Reels</span>
+        </button>
+        <button type="button" class="ctab" role="tab" data-tab="4" aria-selected="false">
+          <span class="n">05</span><span class="t">Платёжная система в Армении</span><span class="f">Reels</span>
+        </button>
+        <button type="button" class="ctab" role="tab" data-tab="5" aria-selected="false">
+          <span class="n">06</span><span class="t">Relocation2Armenia</span><span class="f">YouTube</span>
+        </button>
+        <button type="button" class="ctab" role="tab" data-tab="6" aria-selected="false">
+          <span class="n">07</span><span class="t">Риелтор в Албании</span><span class="f">YouTube</span>
+        </button>
+      </div>
+      <div class="cpanels">
 
-    <div class="ctabs" role="tablist" aria-label="Кейсы">
-      <button type="button" class="ctab is-on" role="tab" data-tab="0" aria-selected="true">
-        <span class="n">01</span><span class="t">Оформление зарубежной карты для граждан РФ</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="ctab" role="tab" data-tab="1" aria-selected="false">
-        <span class="n">02</span><span class="t">Доставка узбекской еды в Ереване</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="ctab" role="tab" data-tab="2" aria-selected="false">
-        <span class="n">03</span><span class="t">VPN с РФ-серверами</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="ctab" role="tab" data-tab="3" aria-selected="false">
-        <span class="n">04</span><span class="t">Бассейн в Ереване</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="ctab" role="tab" data-tab="4" aria-selected="false">
-        <span class="n">05</span><span class="t">Платёжная система в Армении</span><span class="f">Reels</span><span class="ar" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="ctab" role="tab" data-tab="5" aria-selected="false">
-        <span class="n">06</span><span class="t">Relocation2Armenia</span><span class="f">YouTube</span><span class="ar" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="ctab" role="tab" data-tab="6" aria-selected="false">
-        <span class="n">07</span><span class="t">Риелтор в Албании</span><span class="f">YouTube</span><span class="ar" aria-hidden="true">→</span>
-      </button>
+    <article class="casecard cpanel" data-panel="0" role="tabpanel">
+          <div class="casebody">
+            <div class="casemeta"><span class="n">01</span> · Reels</div>
+            <h3>Оформление зарубежной карты для граждан РФ</h3>
+            <div class="reslabel">Результаты кампании на 30.04.2026</div>
+            <div class="kv">
+              <div><b>105 000</b><span>просмотров</span></div>
+              <div><b>2 900+</b><span>репостов</span></div>
+              <div><b>6 300+</b><span>сохранений</span></div>
+              <div><b>5 800+</b><span>комментариев с запросом карты</span></div>
+              <div><b>83</b><span>человека оформили карту</span></div>
+            </div>
+            <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и платящих клиентов. Ролик также кросспостился в YouTube и TikTok.</p>
+            <a class="link" href="https://www.instagram.com/reel/DWyLg1liE22/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
+          </div>
+          <div class="casemedia ig">
+            <div class="frame"><iframe src="https://www.instagram.com/reel/DWyLg1liE22/embed/" title="Кейс 01" loading="lazy" scrolling="no"></iframe></div>
+          </div>
+        </article>
+
+    <article class="casecard cpanel" data-panel="1" role="tabpanel" hidden>
+          <div class="casebody">
+            <div class="casemeta"><span class="n">02</span> · Reels</div>
+            <h3>Доставка узбекской еды в Ереване</h3>
+            <div class="reslabel">Результаты кампании на 30.04.2026</div>
+            <div class="kv">
+              <div><b>11 500</b><span>просмотров</span></div>
+              <div><b>40</b><span>репостов</span></div>
+              <div><b>32</b><span>сохранения</span></div>
+              <div><b>16</b><span>комментариев</span></div>
+              <div><b>50+</b><span>новых подписчиков на Love.Plove</span></div>
+            </div>
+            <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
+            <a class="link" href="https://www.instagram.com/reel/DWlYj9RDX0b/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
+          </div>
+          <div class="casemedia ig">
+            <div class="frame"><iframe src="https://www.instagram.com/reel/DWlYj9RDX0b/embed/" title="Кейс 02" loading="lazy" scrolling="no"></iframe></div>
+          </div>
+        </article>
+
+    <article class="casecard cpanel" data-panel="2" role="tabpanel" hidden>
+          <div class="casebody">
+            <div class="casemeta"><span class="n">03</span> · Reels</div>
+            <h3>VPN с РФ-серверами</h3>
+            <div class="reslabel">Результаты кампании на 25.05.2026</div>
+            <div class="kv">
+              <div><b>16 700</b><span>просмотров</span></div>
+              <div><b>154</b><span>репоста</span></div>
+              <div><b>402</b><span>сохранения</span></div>
+              <div><b>59</b><span>комментариев</span></div>
+            </div>
+            <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
+            <a class="link" href="https://www.instagram.com/reel/DYJsSrLNMT-/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
+          </div>
+          <div class="casemedia ig">
+            <div class="frame"><iframe src="https://www.instagram.com/reel/DYJsSrLNMT-/embed/" title="Кейс 03" loading="lazy" scrolling="no"></iframe></div>
+          </div>
+        </article>
+
+    <article class="casecard cpanel" data-panel="3" role="tabpanel" hidden>
+          <div class="casebody">
+            <div class="casemeta"><span class="n">04</span> · Reels</div>
+            <h3>Бассейн в Ереване</h3>
+            <div class="reslabel">Результаты кампании на 18.06.2026</div>
+            <div class="kv">
+              <div><b>45 000</b><span>просмотров</span></div>
+              <div><b>≈1 000</b><span>репостов</span></div>
+              <div><b>650</b><span>сохранений</span></div>
+              <div><b>22</b><span>комментария</span></div>
+            </div>
+            <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
+            <a class="link" href="https://www.instagram.com/reel/DZaEswltTLr/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
+          </div>
+          <div class="casemedia ig">
+            <div class="frame"><iframe src="https://www.instagram.com/reel/DZaEswltTLr/embed/" title="Кейс 04" loading="lazy" scrolling="no"></iframe></div>
+          </div>
+        </article>
+
+    <article class="casecard cpanel" data-panel="4" role="tabpanel" hidden>
+          <div class="casebody">
+            <div class="casemeta"><span class="n">05</span> · Reels</div>
+            <h3>Платёжная система в Армении</h3>
+            <div class="reslabel">Результаты кампании на 25.05.2026</div>
+            <div class="kv">
+              <div><b>16 900</b><span>просмотров</span></div>
+              <div><b>135</b><span>репостов</span></div>
+              <div><b>368</b><span>сохранений</span></div>
+              <div><b>24</b><span>комментария</span></div>
+              <div><b>109</b><span>подписчиков на аккаунт клиента</span></div>
+            </div>
+            <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
+            <a class="link" href="https://www.instagram.com/reel/DYe2p-ENgTp/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
+          </div>
+          <div class="casemedia ig">
+            <div class="frame"><iframe src="https://www.instagram.com/reel/DYe2p-ENgTp/embed/" title="Кейс 05" loading="lazy" scrolling="no"></iframe></div>
+          </div>
+        </article>
+
+    <article class="casecard cpanel ytcase" data-panel="5" role="tabpanel" hidden>
+          <div class="casebody">
+            <div class="casemeta"><span class="n">06</span> · YouTube</div>
+            <h3>Relocation2Armenia</h3>
+            <div class="kv">
+              <div><b>69</b><span>кликов по ссылке</span></div>
+            </div>
+            <p class="desc">Сняла нативную интеграцию по теме блога — ролик про переезд в Армению.</p>
+            <a class="link" href="https://youtu.be/ALAJuLvS2TM" target="_blank" rel="noopener">Смотреть на YouTube ↗</a>
+          </div>
+          <div class="casemedia yt">
+            <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/ALAJuLvS2TM" title="Кейс 06" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          </div>
+        </article>
+
+    <article class="casecard cpanel ytcase" data-panel="6" role="tabpanel" hidden>
+          <div class="casebody">
+            <div class="casemeta"><span class="n">07</span> · YouTube</div>
+            <h3>Риелтор в Албании</h3>
+            <div class="reslabel">Результаты кампании на 30.04.2026</div>
+            <div class="kv">
+              <div><b>2 500</b><span>просмотров</span></div>
+              <div><b>40</b><span>комментариев</span></div>
+              <div><b>20+</b><span>запросов на услуги риелтора</span></div>
+              <div><b>5</b><span>платящих клиентов</span></div>
+            </div>
+            <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂</p>
+            <a class="link" href="https://youtu.be/MmMcCUF3qNI" target="_blank" rel="noopener">Смотреть на YouTube ↗</a>
+          </div>
+          <div class="casemedia yt">
+            <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/MmMcCUF3qNI" title="Кейс 07" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          </div>
+        </article>
+      </div>
     </div>
-
-<article class="casecard cpanel" data-panel="0" role="tabpanel">
-      <div class="casebody">
-        <div class="casemeta"><span class="n">01</span> · Reels</div>
-        <h3>Оформление зарубежной карты для граждан РФ</h3>
-        <div class="reslabel">Результаты кампании на 30.04.2026</div>
-        <div class="kv">
-          <div><b>105 000</b><span>просмотров</span></div>
-          <div><b>2 900+</b><span>репостов</span></div>
-          <div><b>6 300+</b><span>сохранений</span></div>
-          <div><b>5 800+</b><span>комментариев с запросом карты</span></div>
-          <div><b>83</b><span>человека оформили карту</span></div>
-        </div>
-        <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и платящих клиентов. Ролик также кросспостился в YouTube и TikTok.</p>
-        <a class="link" href="https://www.instagram.com/reel/DWyLg1liE22/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
-      </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DWyLg1liE22/embed/" title="Кейс 01" loading="lazy" scrolling="no"></iframe></div>
-      </div>
-    </article>
-
-<article class="casecard flip cpanel" data-panel="1" role="tabpanel" hidden>
-      <div class="casebody">
-        <div class="casemeta"><span class="n">02</span> · Reels</div>
-        <h3>Доставка узбекской еды в Ереване</h3>
-        <div class="reslabel">Результаты кампании на 30.04.2026</div>
-        <div class="kv">
-          <div><b>11 500</b><span>просмотров</span></div>
-          <div><b>40</b><span>репостов</span></div>
-          <div><b>32</b><span>сохранения</span></div>
-          <div><b>16</b><span>комментариев</span></div>
-          <div><b>50+</b><span>новых подписчиков на Love.Plove</span></div>
-        </div>
-        <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
-        <a class="link" href="https://www.instagram.com/reel/DWlYj9RDX0b/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
-      </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DWlYj9RDX0b/embed/" title="Кейс 02" loading="lazy" scrolling="no"></iframe></div>
-      </div>
-    </article>
-
-<article class="casecard cpanel" data-panel="2" role="tabpanel" hidden>
-      <div class="casebody">
-        <div class="casemeta"><span class="n">03</span> · Reels</div>
-        <h3>VPN с РФ-серверами</h3>
-        <div class="reslabel">Результаты кампании на 25.05.2026</div>
-        <div class="kv">
-          <div><b>16 700</b><span>просмотров</span></div>
-          <div><b>154</b><span>репоста</span></div>
-          <div><b>402</b><span>сохранения</span></div>
-          <div><b>59</b><span>комментариев</span></div>
-        </div>
-        <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
-        <a class="link" href="https://www.instagram.com/reel/DYJsSrLNMT-/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
-      </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DYJsSrLNMT-/embed/" title="Кейс 03" loading="lazy" scrolling="no"></iframe></div>
-      </div>
-    </article>
-
-<article class="casecard flip cpanel" data-panel="3" role="tabpanel" hidden>
-      <div class="casebody">
-        <div class="casemeta"><span class="n">04</span> · Reels</div>
-        <h3>Бассейн в Ереване</h3>
-        <div class="reslabel">Результаты кампании на 18.06.2026</div>
-        <div class="kv">
-          <div><b>45 000</b><span>просмотров</span></div>
-          <div><b>≈1 000</b><span>репостов</span></div>
-          <div><b>650</b><span>сохранений</span></div>
-          <div><b>22</b><span>комментария</span></div>
-        </div>
-        <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
-        <a class="link" href="https://www.instagram.com/reel/DZaEswltTLr/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
-      </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DZaEswltTLr/embed/" title="Кейс 04" loading="lazy" scrolling="no"></iframe></div>
-      </div>
-    </article>
-
-<article class="casecard cpanel" data-panel="4" role="tabpanel" hidden>
-      <div class="casebody">
-        <div class="casemeta"><span class="n">05</span> · Reels</div>
-        <h3>Платёжная система в Армении</h3>
-        <div class="reslabel">Результаты кампании на 25.05.2026</div>
-        <div class="kv">
-          <div><b>16 900</b><span>просмотров</span></div>
-          <div><b>135</b><span>репостов</span></div>
-          <div><b>368</b><span>сохранений</span></div>
-          <div><b>24</b><span>комментария</span></div>
-          <div><b>109</b><span>подписчиков на аккаунт клиента</span></div>
-        </div>
-        <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂 Ролик также кросспостился в YouTube и TikTok.</p>
-        <a class="link" href="https://www.instagram.com/reel/DYe2p-ENgTp/" target="_blank" rel="noopener">Смотреть в Instagram ↗</a>
-      </div>
-      <div class="casemedia ig">
-        <div class="frame"><iframe src="https://www.instagram.com/reel/DYe2p-ENgTp/embed/" title="Кейс 05" loading="lazy" scrolling="no"></iframe></div>
-      </div>
-    </article>
-
-<article class="casecard flip cpanel" data-panel="5" role="tabpanel" hidden>
-      <div class="casebody">
-        <div class="casemeta"><span class="n">06</span> · YouTube</div>
-        <h3>Relocation2Armenia</h3>
-        <div class="kv">
-          <div><b>69</b><span>кликов по ссылке</span></div>
-        </div>
-        <p class="desc">Сняла нативную интеграцию по теме блога — ролик про переезд в Армению.</p>
-        <a class="link" href="https://youtu.be/ALAJuLvS2TM" target="_blank" rel="noopener">Смотреть на YouTube ↗</a>
-      </div>
-      <div class="casemedia yt">
-        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/ALAJuLvS2TM" title="Кейс 06" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-    </article>
-
-<article class="casecard cpanel" data-panel="6" role="tabpanel" hidden>
-      <div class="casebody">
-        <div class="casemeta"><span class="n">07</span> · YouTube</div>
-        <h3>Риелтор в Албании</h3>
-        <div class="reslabel">Результаты кампании на 30.04.2026</div>
-        <div class="kv">
-          <div><b>2 500</b><span>просмотров</span></div>
-          <div><b>40</b><span>комментариев</span></div>
-          <div><b>20+</b><span>запросов на услуги риелтора</span></div>
-          <div><b>5</b><span>платящих клиентов</span></div>
-        </div>
-        <p class="desc">Контент был нативно интегрирован по теме блога, что позволило получить высокий отклик аудитории и выцепить целевую аудиторию 🙂</p>
-        <a class="link" href="https://youtu.be/MmMcCUF3qNI" target="_blank" rel="noopener">Смотреть на YouTube ↗</a>
-      </div>
-      <div class="casemedia yt">
-        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/MmMcCUF3qNI" title="Кейс 07" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-    </article>
   </section>
 
   <section class="blk" id="prices">
